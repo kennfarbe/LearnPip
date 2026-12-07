@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up pinned scanner runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.19.0
           package-manager-cache: false
@@ -83,7 +83,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pinned report runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.19.0
           package-manager-cache: false
@@ -179,7 +179,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up pinned report runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.19.0
           package-manager-cache: false
@@ -262,7 +262,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up pinned report runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.19.0
           package-manager-cache: false
