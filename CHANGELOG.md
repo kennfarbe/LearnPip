@@ -1,3 +1,11 @@
+## [1.17.6](https://github.com/kennfarbe/LearnPip/compare/v1.17.5...v1.17.6) (2026-12-13)
+
+
+### Bug Fixes
+
+* **security:** patch .NET cryptography dependency and audit SDK ([f7b1b2f](https://github.com/kennfarbe/LearnPip/commit/f7b1b2fd0467aee8a14ed3aceca547d7a3d83cba))
+* **security:** patch container toolchains and NuGet audit environment ([6929ce5](https://github.com/kennfarbe/LearnPip/commit/6929ce5da5aa116924032f5723f2f8e26fad2bd1))
+
 ## [1.17.5](https://github.com/kennfarbe/LearnPip/compare/v1.17.4...v1.17.5) (2026-11-25)
 
 
