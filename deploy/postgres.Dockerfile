@@ -1,7 +1,8 @@
 # Rebuild the unchanged upstream gosu source with a maintained Go standard library.
-FROM --platform=$BUILDPLATFORM golang:1.26.10-alpine3.24 AS build
+FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine3.24 AS build
 ARG TARGETARCH
-RUN apk add --no-cache git
+RUN apk upgrade --no-cache \
+    && apk add --no-cache git
 WORKDIR /src
 RUN git init . \
     && git remote add origin https://github.com/tianon/gosu.git \
