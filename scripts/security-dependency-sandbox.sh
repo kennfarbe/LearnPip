@@ -9,7 +9,7 @@ if [[ $kind == npm ]]; then
   docker build -f security/audit-node.Dockerfile -t learnpip-security:node-audit .
   image=learnpip-security:node-audit
 else
-  image=mcr.microsoft.com/dotnet/sdk:10.0.401
+  image=mcr.microsoft.com/dotnet/sdk:10.0.405
 fi
 status=0
 docker run --rm --user "$(id -u):$(id -g)" \
