@@ -1,9 +1,10 @@
 # Custom Caddy builder with a provenance-pinned security backport for
 # CVE-2026-116587 in the legacy go-jose/v3 transitive dependency.
-FROM --platform=$BUILDPLATFORM golang:1.26.10-alpine3.24 AS build
+FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine3.24 AS build
 ARG TARGETARCH
 ENV GOTOOLCHAIN=local
-RUN apk add --no-cache git python3
+RUN apk upgrade --no-cache \
+    && apk add --no-cache git python3
 WORKDIR /src
 COPY scripts/patch-go-jose-v3.py /tmp/patch-go-jose-v3.py
 COPY security/go-jose-v3-backport_test.go /tmp/go-jose-v3-backport_test.go
@@ -26,11 +27,13 @@ RUN mkdir -p /src/go-jose-v3 \
 RUN go mod init learnpip-caddy \
     && go mod edit -replace=github.com/go-jose/go-jose/v3=./go-jose-v3 \
     && go get github.com/caddyserver/caddy/v2/cmd/caddy@v2.11.7 \
+    && go get github.com/klauspost/compress@v1.20.2 \
     && go get golang.org/x/net@v0.62.0 \
     && go get github.com/go-jose/go-jose/v4@v4.1.7 \
     && CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH go build -trimpath \
        -o /out/caddy github.com/caddyserver/caddy/v2/cmd/caddy \
     && go version -m /out/caddy | grep -Eq 'golang.org/x/net[[:space:]]+v0[.]62[.]0[[:space:]]' \
+    && go version -m /out/caddy | grep -Eq 'github.com/klauspost/compress[[:space:]]+v1[.]20[.]2[[:space:]]' \
     && go version -m /out/caddy | grep -F './go-jose-v3'
 
 FROM caddy:2.11.7-alpine AS runtime
