@@ -1,3 +1,11 @@
+## [1.17.7](https://github.com/kennfarbe/LearnPip/compare/v1.17.6...v1.17.7) (2026-12-22)
+
+
+### Bug Fixes
+
+* **data:** update dotnet-ef to 10.0.16 and retain EF Core 10 compatibility ([a1c5348](https://github.com/kennfarbe/LearnPip/commit/a1c53484b9444ff17ebb79f5bc5ecdfd209f459a))
+* **security:** update Caddy x/net dependency to 0.64.0 ([c37e8b0](https://github.com/kennfarbe/LearnPip/commit/c37e8b0f4355acb949b6d85b67ec55311392e327))
+
 ## [1.17.6](https://github.com/kennfarbe/LearnPip/compare/v1.17.5...v1.17.6) (2026-12-13)
 
 
