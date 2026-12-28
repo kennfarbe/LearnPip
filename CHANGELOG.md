@@ -1,3 +1,10 @@
+## [1.17.8](https://github.com/kennfarbe/LearnPip/compare/v1.17.7...v1.17.8) (2026-12-28)
+
+
+### Bug Fixes
+
+* format templates with Prettier 3.10.3 and refresh screenshot manifest ([c554a5e](https://github.com/kennfarbe/LearnPip/commit/c554a5e114f19965960c1faeb328c6e2d6c344df))
+
 ## [1.17.7](https://github.com/kennfarbe/LearnPip/compare/v1.17.6...v1.17.7) (2026-12-22)
 
 
