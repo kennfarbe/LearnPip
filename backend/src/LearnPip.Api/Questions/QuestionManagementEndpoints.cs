@@ -113,7 +113,7 @@ public static class QuestionManagementEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        var question = await db.Questions.FromSqlInterpolated($"SELECT * FROM \"Questions\" WHERE \"Id\" = {id} FOR UPDATE")
+        var question = await db.Questions.FromSql($"SELECT * FROM \"Questions\" WHERE \"Id\" = {id} FOR UPDATE")
             .SingleOrDefaultAsync(ct);
         if (question == null || question.DeletedAtUtc != null)
         {
@@ -169,7 +169,7 @@ public static class QuestionManagementEndpoints
         var questions = new List<Question>();
         foreach (var id in input.QuestionIds.Order())
         {
-            var question = await db.Questions.FromSqlInterpolated($"SELECT * FROM \"Questions\" WHERE \"Id\" = {id} FOR UPDATE")
+            var question = await db.Questions.FromSql($"SELECT * FROM \"Questions\" WHERE \"Id\" = {id} FOR UPDATE")
                 .SingleOrDefaultAsync(ct);
             if (question == null || question.DeletedAtUtc != null)
             {

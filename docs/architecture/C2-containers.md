@@ -17,9 +17,9 @@ flowchart LR
         subgraph instance["Docker-Compose-Stack"]
             proxy["Caddy · Reverse Proxy"]
             web["Web · Angular 22 / Nginx"]
-            api["API · ASP.NET Core / .NET 10"]
+            api["API · ASP.NET Core / .NET 11"]
             db[("PostgreSQL 18 · persistente Daten und Medien")]
-            worker["Worker · .NET 10"]
+            worker["Worker · .NET 11"]
             migrate["Migration · einmaliger API-Aufruf"]
         end
     end

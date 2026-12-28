@@ -307,7 +307,7 @@ jobs:
         if: hashFiles('backend/**/*.sln', 'backend/**/*.slnx') != ''
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Test backend
         if: hashFiles('backend/**/*.sln', 'backend/**/*.slnx') != ''

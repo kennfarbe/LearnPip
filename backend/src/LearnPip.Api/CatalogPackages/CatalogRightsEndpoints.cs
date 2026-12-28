@@ -154,7 +154,7 @@ public static class CatalogRightsEndpoints
         try
         {
             await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead, ct);
-            await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({id.ToString()}))", ct);
+            await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtext({id.ToString()}))", ct);
             var question = await Own(id, db, user, ct);
             if (question == null)
             {

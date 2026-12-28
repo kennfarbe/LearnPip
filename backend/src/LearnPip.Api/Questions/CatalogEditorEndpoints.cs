@@ -410,7 +410,7 @@ public static class CatalogEditorEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"SELECT 1 FROM \"Questions\" WHERE \"Id\" = {id} AND \"OwnerAccountId\" = {accountId} FOR UPDATE", cancellationToken);
         var question = await db.Questions.Include(item => item.Draft).Include(item => item.CatalogMemberships).SingleOrDefaultAsync(
             item =>
@@ -480,7 +480,7 @@ public static class CatalogEditorEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"SELECT 1 FROM \"Questions\" WHERE \"Id\" = {id} AND \"OwnerAccountId\" = {accountId} FOR UPDATE", cancellationToken);
         var question = await db.Questions.Include(item => item.CatalogMemberships).SingleOrDefaultAsync(
             item => item.Id == id &&

@@ -70,7 +70,7 @@ public static class CatalogMembershipEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"SELECT 1 FROM \"Questions\" WHERE \"Id\" = {questionId} AND \"OwnerAccountId\" = {owner} FOR UPDATE", ct);
         var question = await db.Questions.Include(item => item.CatalogMemberships)
             .SingleOrDefaultAsync(item => item.Id == questionId && item.OwnerAccountId == owner && item.DeletedAtUtc == null, ct);

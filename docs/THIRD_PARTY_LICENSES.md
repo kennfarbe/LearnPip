@@ -6,7 +6,7 @@ Die Bestandsaufnahme vom **29. September 2026** umfasste direkte Abhängigkeiten
 
 | Komponente | Bisher geprüfte Lizenz beziehungsweise Prüfhinweis | Quelle |
 | --- | --- | --- |
-| .NET 10, ASP.NET Core, EF Core, Microsoft Extensions und OpenAPI | MIT; Hinweise bei Weitergabe bewahren | [Offizielle Lizenzangaben](https://github.com/dotnet/core/blob/main/license-information.md) |
+| .NET 11, ASP.NET Core, EF Core, Microsoft Extensions und OpenAPI | MIT; Hinweise bei Weitergabe bewahren | [Offizielle Lizenzangaben](https://github.com/dotnet/core/blob/main/license-information.md) |
 | Npgsql und PostgreSQL 18 | Jeweilige PostgreSQL-Lizenz; Hinweise erhalten | [Npgsql](https://github.com/npgsql/npgsql/blob/main/Directory.Build.props), [PostgreSQL](https://www.postgresql.org/about/licence/) |
 | SkiaSharp und native Linux-Komponenten | MIT sowie Hinweise gebündelter nativer Abhängigkeiten | [SkiaSharp](https://github.com/mono/SkiaSharp/blob/main/LICENSE.md) |
 | Angular 22 und zugehörige Build-Werkzeuge | Lizenzen anhand der jeweils tatsächlich installierten Pakete prüfen | [Angular](https://github.com/angular/angular/blob/main/LICENSE) |

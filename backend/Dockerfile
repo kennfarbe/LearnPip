@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 # Remove the unused development JWT tool and its vulnerable bundled dependency.
 RUN rm -rf /usr/share/dotnet/sdk/*/DotnetTools/dotnet-user-jwts \
     && apt-get update \
@@ -13,7 +13,7 @@ COPY backend/src/LearnPip.Data/ backend/src/LearnPip.Data/
 RUN dotnet publish backend/src/LearnPip.Api/LearnPip.Api.csproj \
     --configuration Release --no-restore --output /app/publish
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends libgssapi-krb5-2 libfontconfig1 \

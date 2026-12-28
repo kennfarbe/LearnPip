@@ -381,7 +381,7 @@ public static class TranslationEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await db.QuestionVersions.FromSqlInterpolated(
+        await db.QuestionVersions.FromSql(
             $"SELECT * FROM \"QuestionVersions\" WHERE \"Id\" = {original.Id} FOR UPDATE")
             .SingleAsync(ct);
         var revision = (await db.QuestionTranslations.Where(item =>

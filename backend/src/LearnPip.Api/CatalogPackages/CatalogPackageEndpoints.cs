@@ -196,7 +196,7 @@ public static class CatalogPackageEndpoints
             var images = CatalogPackageImporter.PrepareImages(package);
             var packageId = package.Manifest.GetProperty("package_id").GetString()!;
             await using var transaction = await db.Database.BeginTransactionAsync(ct);
-            await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({owner.ToString()}))", ct);
+            await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtext({owner.ToString()}))", ct);
             var existing = await db.CatalogPackageImports.SingleOrDefaultAsync(item => item.OwnerAccountId == owner && item.PackageId == packageId, ct);
             if (existing != null)
             {
