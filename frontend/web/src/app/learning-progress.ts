@@ -47,16 +47,19 @@ interface Progress {
             ><span>{{ language.t('Lerninhalte sicher') }}</span>
           </div>
           <div>
-            <strong>{{ data.improvedContents }}</strong
-            ><span>{{ language.t('Schwierigkeiten überwunden') }}</span>
+            <strong>{{ data.improvedContents }}</strong><span>{{
+              language.t('Schwierigkeiten überwunden')
+            }}</span>
           </div>
           <div>
-            <strong>{{ data.learningDays }}</strong
-            ><span>{{ language.t('Lerntage insgesamt') }}</span>
+            <strong>{{ data.learningDays }}</strong><span>{{
+              language.t('Lerntage insgesamt')
+            }}</span>
           </div>
           <div>
-            <strong>{{ data.participationPoints }}</strong
-            ><span>{{ language.t('Mitmachpunkte') }}</span>
+            <strong>{{ data.participationPoints }}</strong><span>{{
+              language.t('Mitmachpunkte')
+            }}</span>
           </div>
         </div>
         <p class="note">
