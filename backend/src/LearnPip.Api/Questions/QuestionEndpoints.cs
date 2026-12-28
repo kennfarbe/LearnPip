@@ -97,7 +97,7 @@ public static class QuestionEndpoints
         if (id.HasValue)
         {
             // Serialize concurrent publishes for one question; previous versions remain immutable.
-            question = await db.Questions.FromSqlInterpolated(
+            question = await db.Questions.FromSql(
                 $"SELECT * FROM \"Questions\" WHERE \"Id\" = {id.Value} FOR UPDATE")
                 .SingleOrDefaultAsync(cancellationToken) ?? new Question();
             if (question.Id != id.Value || (question.OwnerAccountId != accountId && moderationReason == null) || question.DeletedAtUtc != null)
@@ -451,7 +451,7 @@ public static class QuestionEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        var version = await db.QuestionVersions.FromSqlInterpolated(
+        var version = await db.QuestionVersions.FromSql(
                 $"SELECT * FROM \"QuestionVersions\" WHERE \"QuestionId\" = {id} AND \"VersionNumber\" = {number} FOR UPDATE")
             .SingleOrDefaultAsync(cancellationToken);
         if (version == null || !await db.Questions.AnyAsync(

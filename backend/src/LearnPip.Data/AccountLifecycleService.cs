@@ -181,7 +181,7 @@ public sealed class AccountLifecycleService(LearnPipDbContext db, IInactivityNot
     }
 
     private async Task<Account?> LockedAccount(Guid id, CancellationToken cancellationToken) =>
-        await db.Accounts.FromSqlInterpolated(
+        await db.Accounts.FromSql(
             $"SELECT * FROM \"Accounts\" WHERE \"Id\" = {id} FOR UPDATE")
             .SingleOrDefaultAsync(cancellationToken);
 

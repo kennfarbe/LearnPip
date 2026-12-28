@@ -16,6 +16,6 @@ Die Architektur wird durch ergänzbare ADRs dokumentiert. Eine ADR enthält Kont
 
 ## Laufzeit und Qualitätssicherung
 
-LearnPip verwendet Caddy, eine ASP.NET-Core-API (.NET 10), einen getrennten Worker, einen Angular-22-Webclient und PostgreSQL 18. Private Bilddaten werden derzeit ebenfalls in PostgreSQL gespeichert. In Produktion ist die Datenbank nur über das interne Compose-Netz erreichbar. Die lokale Entwicklungsdatenbank bindet an `127.0.0.1`.
+LearnPip verwendet Caddy, eine ASP.NET-Core-API (.NET 11), einen getrennten Worker, einen Angular-22-Webclient und PostgreSQL 18. Private Bilddaten werden derzeit ebenfalls in PostgreSQL gespeichert. In Produktion ist die Datenbank nur über das interne Compose-Netz erreichbar. Die lokale Entwicklungsdatenbank bindet an `127.0.0.1`.
 
 Die CI prüft .NET mit SDK-, StyleCop- und Sonar-Analyzern, Angular mit ESLint und Prettier, Markdown mit Markdownlint/CSpell sowie die Installer- und Restore-Abläufe. Die bekannten Ausnahmen für bestehenden .NET-Code stehen in [`.editorconfig`](../../.editorconfig); neue Warnungen werden grundsätzlich als Fehler behandelt.

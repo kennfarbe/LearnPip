@@ -102,7 +102,7 @@ public static class MediaEndpoints
             ByteLength = image.Value.Bytes.Length,
         };
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"SELECT pg_advisory_xact_lock(hashtext({accountId.ToString()}))",
             cancellationToken);
         var count = await db.MediaAssets.CountAsync(

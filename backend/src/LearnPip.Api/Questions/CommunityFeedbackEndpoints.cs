@@ -338,7 +338,7 @@ public static class CommunityFeedbackEndpoints
         CancellationToken cancellationToken)
     {
         // PostgreSQL's conflict clause prevents duplicate votes during concurrent requests.
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"""
             INSERT INTO "QuestionHelpfulVotes" ("QuestionVersionId", "AccountId", "Helpful", "UpdatedAtUtc")
             VALUES ({versionId}, {accountId}, {helpful}, {DateTimeOffset.UtcNow})
@@ -482,7 +482,7 @@ public static class CommunityFeedbackEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        var version = await db.QuestionVersions.FromSqlInterpolated(
+        var version = await db.QuestionVersions.FromSql(
             $"SELECT * FROM \"QuestionVersions\" WHERE \"Id\" = {versionId} FOR UPDATE")
             .SingleOrDefaultAsync(cancellationToken);
         if (version == null)
@@ -528,7 +528,7 @@ public static class CommunityFeedbackEndpoints
                 return Results.Conflict();
             }
 
-            await db.Questions.FromSqlInterpolated(
+            await db.Questions.FromSql(
                 $"SELECT * FROM \"Questions\" WHERE \"Id\" = {version.QuestionId} FOR UPDATE")
                 .LoadAsync(cancellationToken);
             var next = (await db.QuestionVersions.Where(item => item.QuestionId == version.QuestionId)

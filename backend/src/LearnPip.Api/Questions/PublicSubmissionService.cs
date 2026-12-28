@@ -56,7 +56,7 @@ public sealed class PublicSubmissionService(LearnPipDbContext db, IConfiguration
 
         var token = WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(32));
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        await db.QuestionVersions.FromSqlInterpolated(
+        await db.QuestionVersions.FromSql(
                 $"SELECT * FROM \"QuestionVersions\" WHERE \"Id\" = {versionId.Value} FOR UPDATE")
             .SingleAsync(cancellationToken);
         await db.PublicSubmissionPreviews.Where(item => item.QuestionVersionId == versionId)
@@ -110,8 +110,8 @@ public sealed class PublicSubmissionService(LearnPipDbContext db, IConfiguration
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({questionId.ToString()}))", cancellationToken);
-        var version = await db.QuestionVersions.FromSqlInterpolated(
+        await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtext({questionId.ToString()}))", cancellationToken);
+        var version = await db.QuestionVersions.FromSql(
                 $"SELECT * FROM \"QuestionVersions\" WHERE \"QuestionId\" = {questionId} AND \"VersionNumber\" = {number} FOR UPDATE")
             .SingleOrDefaultAsync(cancellationToken);
         if (version == null || !await db.Questions.AnyAsync(
@@ -249,7 +249,7 @@ public sealed class PublicSubmissionService(LearnPipDbContext db, IConfiguration
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        var version = await db.QuestionVersions.FromSqlInterpolated(
+        var version = await db.QuestionVersions.FromSql(
                 $"SELECT * FROM \"QuestionVersions\" WHERE \"Id\" = {versionId} FOR UPDATE")
             .SingleOrDefaultAsync(cancellationToken);
         if (version == null)

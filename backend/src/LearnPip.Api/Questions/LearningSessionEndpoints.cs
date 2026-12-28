@@ -327,7 +327,7 @@ public static class LearningSessionEndpoints
         LearnPipDbContext db,
         CancellationToken cancellationToken)
     {
-        var session = await db.StudySessions.FromSqlInterpolated(
+        var session = await db.StudySessions.FromSql(
             $"SELECT * FROM \"StudySessions\" WHERE \"Id\" = {id} FOR UPDATE")
             .SingleOrDefaultAsync(cancellationToken);
         return session?.AccountId == accountId && session.PlanJson != null ? session : null;

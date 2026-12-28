@@ -4,7 +4,7 @@ Die Projekte enthalten automatisierte Backend-, Web- und Betriebstests. Tests d�
 
 ## Backend
 
-Die .NET-10-Solution wird im Release-Modus getestet. Die zentralen Einstellungen in [`Directory.Build.props`](../Directory.Build.props) aktivieren die SDK-Analyzer, StyleCop mit deutscher Dokumentationskultur (`stylecop.json`) und `SonarAnalyzer.CSharp`. `TreatWarningsAsErrors` ist aktiviert. Die bestehenden, dokumentierten Ausnahmen in [`.editorconfig`](../.editorconfig) bilden den bislang noch nicht bereinigten Altbestand ab und m체ssen bei einer sp채teren Aufr채umaktion schrittweise reduziert werden.
+Die .NET-11-Solution wird im Release-Modus getestet. Die zentralen Einstellungen in [`Directory.Build.props`](../Directory.Build.props) aktivieren die SDK-Analyzer, StyleCop mit deutscher Dokumentationskultur (`stylecop.json`) und `SonarAnalyzer.CSharp`. `TreatWarningsAsErrors` ist aktiviert. Die bestehenden, dokumentierten Ausnahmen in [`.editorconfig`](../.editorconfig) bilden den bislang noch nicht bereinigten Altbestand ab und m체ssen bei einer sp채teren Aufr채umaktion schrittweise reduziert werden.
 
 ## Frontend und Markdown
 

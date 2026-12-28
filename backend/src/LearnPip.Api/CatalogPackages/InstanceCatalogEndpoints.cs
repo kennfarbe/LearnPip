@@ -50,7 +50,7 @@ public static class InstanceCatalogEndpoints
         var id = package.Manifest.GetProperty("package_id").GetString()!;
         var version = package.Manifest.GetProperty("catalog_version").GetString()!;
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({"instance-catalog:" + id}))", ct);
+        await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtext({"instance-catalog:" + id}))", ct);
         var ledgerKey = Hash(Encoding.UTF8.GetBytes(id + "\n" + version));
         if (await db.AdministrationAuditEvents.AnyAsync(item => item.Action == "catalog-package-delete" && item.Target == ledgerKey, ct))
         {
@@ -182,7 +182,7 @@ public static class InstanceCatalogEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({"instance-catalog:" + packageId}))", ct);
+        await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtext({"instance-catalog:" + packageId}))", ct);
         var record = await db.InstanceCatalogPackages.SingleAsync(item => item.Id == id, ct);
         if (record.ArchiveSha256 != input.ArchiveSha256)
         {
@@ -220,7 +220,7 @@ public static class InstanceCatalogEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({"instance-catalog:" + packageId}))", ct);
+        await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtext({"instance-catalog:" + packageId}))", ct);
         var record = await db.InstanceCatalogPackages.SingleAsync(item => item.Id == id, ct);
         if (record.ArchiveSha256 != input.ArchiveSha256)
         {

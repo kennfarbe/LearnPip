@@ -785,7 +785,7 @@ public static class ExamEndpoints
         LearnPipDbContext db,
         Guid id,
         Guid accountId,
-        CancellationToken ct) => db.ExamSimulations.FromSqlInterpolated(
+        CancellationToken ct) => db.ExamSimulations.FromSql(
             $"SELECT * FROM \"ExamSimulations\" WHERE \"Id\" = {id} AND \"AccountId\" = {accountId} FOR UPDATE")
             .SingleOrDefaultAsync(ct);
 

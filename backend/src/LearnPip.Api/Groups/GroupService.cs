@@ -100,7 +100,7 @@ public sealed class GroupService(LearnPipDbContext db)
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         var hash = Hash(code);
-        var invitation = await db.GroupInvitations.FromSqlInterpolated(
+        var invitation = await db.GroupInvitations.FromSql(
                 $"SELECT * FROM \"GroupInvitations\" WHERE \"CodeHash\" = {hash} FOR UPDATE")
             .SingleOrDefaultAsync(cancellationToken);
         var now = DateTimeOffset.UtcNow;
@@ -127,7 +127,7 @@ public sealed class GroupService(LearnPipDbContext db)
         }
 
         // A row lock on the invitation serializes capacity checks. Role creation is idempotent.
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"INSERT INTO \"Roles\" (\"Id\", \"Scope\", \"Code\", \"Name\") VALUES ({Guid.NewGuid()}, 'group', 'member', 'Group member') ON CONFLICT (\"Scope\", \"Code\") DO NOTHING",
             cancellationToken);
         var roleId = await db.Roles.Where(role => role.Scope == "group" && role.Code == "member")

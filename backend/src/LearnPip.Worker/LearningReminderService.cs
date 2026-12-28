@@ -132,7 +132,7 @@ public sealed class LearningReminderService(
             catch (Exception exception) when (!ct.IsCancellationRequested)
             {
                 // Keep the claim: automatic retries could send a duplicate if SMTP accepted the email.
-                await Console.Error.WriteLineAsync($"Learning reminder delivery failed for account {item.preference.AccountId}: {exception.Message}");
+                await Console.Error.WriteLineAsync($"Learning reminder delivery failed for account {item.preference.AccountId}: {exception.Message}".AsMemory(), ct);
             }
         }
 

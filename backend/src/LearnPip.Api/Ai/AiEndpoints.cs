@@ -60,7 +60,7 @@ public static class AiEndpoints
         CancellationToken ct)
     {
         var day = DateOnly.FromDateTime(DateTime.UtcNow);
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"INSERT INTO \"AiDailyUsages\" (\"AccountId\", \"Day\", \"Mode\", \"UsedRequests\") VALUES ({accountId}, {day}, {mode}, 0) ON CONFLICT DO NOTHING",
             ct);
         return await db.AiDailyUsages.Where(item => item.AccountId == accountId &&
@@ -129,7 +129,7 @@ public static class AiEndpoints
         }
 
         var ciphertext = AiKeyVault.Seal(input.Key, accountId, config);
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"INSERT INTO \"UserAiCredentials\" (\"AccountId\", \"Ciphertext\", \"UpdatedAtUtc\") VALUES ({accountId}, {ciphertext}, {DateTimeOffset.UtcNow}) ON CONFLICT (\"AccountId\") DO UPDATE SET \"Ciphertext\" = EXCLUDED.\"Ciphertext\", \"UpdatedAtUtc\" = EXCLUDED.\"UpdatedAtUtc\"",
             ct);
         return Results.NoContent();
