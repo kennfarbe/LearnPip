@@ -52,12 +52,14 @@ interface UpdateStatus {
         </div>
         <div class="versions">
           <div>
-            <small>{{ de ? 'Installiert' : 'Installed' }}</small
-            ><strong>{{ s.installedVersion }}</strong>
+            <small>{{ de ? 'Installiert' : 'Installed' }}</small><strong>{{
+              s.installedVersion
+            }}</strong>
           </div>
           <div>
-            <small>{{ de ? 'Neuestes Stable' : 'Latest stable' }}</small
-            ><strong>{{ s.latestVersion ?? '–' }}</strong>
+            <small>{{ de ? 'Neuestes Stable' : 'Latest stable' }}</small><strong>{{
+              s.latestVersion ?? '–'
+            }}</strong>
           </div>
         </div>
         <p class="meta">
