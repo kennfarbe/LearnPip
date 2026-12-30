@@ -1,3 +1,9 @@
+## [1.17.9](https://github.com/kennfarbe/LearnPip/compare/v1.17.8...v1.17.9) (2026-12-30)
+
+### Bug Fixes
+
+* **security:** remove unused npm publishing dependency chain ([73430ad](https://github.com/kennfarbe/LearnPip/commit/73430ad2f68ace9e317cb7b1e26105a2bedc6dfa))
+
 ## [1.17.8](https://github.com/kennfarbe/LearnPip/compare/v1.17.7...v1.17.8) (2026-12-28)
 
 
