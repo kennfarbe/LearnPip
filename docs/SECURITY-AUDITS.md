@@ -38,6 +38,10 @@ Besonders relevant: `semantic-release@25.0.9` enthält das npm-Publishing-Plugin
 
 **Entscheidung:** Semantic Release bleibt bestehen. Die derzeitigen reinen Entwicklungsbefunde werden regelmäßig erfasst, blockieren jedoch nicht die Freigabe, sofern sämtliche Produktions-, NuGet- und gegebenenfalls Image-Prüfungen erfolgreich sind. Keine pauschale Deaktivierung von Audits und kein stillschweigendes Downgrade.
 
+## Bereinigung der npm-Entwicklungsabhängigkeiten (30.12.2026)
+
+LearnPip verwendet die stabile Semantic-Release-Core-Engine mit den passenden Release-Plugins. Das ungenutzte npm-Publishing-Plugin samt eingebettetem npm-CLI entfällt vollständig. Der Release-Job nutzt Node.js 26 LTS; die Web-Anwendung bleibt unverändert bei Node.js 24. Die bestehende Release-Konfiguration für Changelog, Git-Tag und GitHub-Release bleibt bestehen. Veröffentlichungen sind nur bei einem GitHub-Actions-Push auf main erlaubt. Ein separater CI-Test prüft die Konfiguration, den Abhängigkeitsgraphen und die Release-Erstellung in einem lokalen Test-Repository ohne Veröffentlichungen auf GitHub. Die bisherigen Sicherheitsprüfungen bleiben verpflichtend.
+
 ## Korrektur der Image-Befunde in PR #143
 
 Die Web-Basis wird auf nginx `1.30.5-alpine3.24` und Node `24.21.0-alpine3.24` aktualisiert; für libexpat und pcre2 werden die ausgewiesenen behobenen Mindestversionen aus derselben Alpine-Linie installiert. Inventarabfragen wiederholen vorübergehende Registry-/Netzwerkfehler begrenzt und bleiben bei endgültigem Fehler unvollständig. Das Datenbankimage bleibt bei PostgreSQL 18 (`18.6-alpine3.24`); der unveränderte gosu-Quellcode aus Commit `6456aaa0f3c854d199d0f037f068eb97515b7513` wird mit Go `1.26.9` neu gebaut. Das beseitigt die veraltete eingebettete Go-Standardbibliothek, ohne PostgreSQL-Datenformat oder Berechtigungswechsel zu ersetzen. Das Datenbankimage wird pro Release zusammen mit API, Worker und Web veröffentlicht. Integration und Wiederherstellungsprüfung verwenden dasselbe Dockerfile; die Sicherung erfasst den tatsächlich konfigurierten Imagenamen. Die Go-Build-Basis wird ebenfalls gescannt.
